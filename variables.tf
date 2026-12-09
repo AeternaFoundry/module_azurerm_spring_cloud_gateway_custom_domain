@@ -6,12 +6,23 @@ Required:
     - spring_cloud_gateway_id
 Optional:
     - thumbprint
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     name                    = string
     spring_cloud_gateway_id = string
     thumbprint              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
